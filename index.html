@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bóveda Lunar 2027 — Calculadoras Gratis de Numerología, Fase Lunar y Compatibilidad</title>
+  <meta name="description" content="Calcula gratis tu Número de Vida y Año Personal 2027, tu Fase Lunar de Nacimiento, Compatibilidad Zodiacal, Calendario Lunar 2027 y Números de la Suerte del día." />
+  <meta property="og:title" content="Bóveda Lunar 2027 — Calculadoras Gratis de Astrología y Numerología" />
+  <meta property="og:image" content="assets/kitA_cover_es.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#080712; --surface:#110f21; --gold:#e8c26a; --gold-bright:#ffe399; --gold-dim:rgba(232,194,106,0.28); --ivory:#f7f1e3; --muted:#b7b0c8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ivory); line-height:1.65; }
+    h1,h2,h3 { font-family:'Cinzel',Georgia,serif; letter-spacing:0.02em; }
+    .italic-quote { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:1.28rem; }
+    a { color:var(--gold); text-decoration:none; }
+    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
+    header { position:sticky; top:0; z-index:50; background:rgba(8,7,18,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--gold-dim); }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+    .brand { font-family:'Cinzel',serif; font-weight:800; font-size:1.12rem; color:var(--gold-bright); display:flex; align-items:center; gap:10px; }
+    .mark { width:34px; height:34px; border-radius:50%; border:1.5px solid var(--gold); display:grid; place-items:center; font-size:0.85rem; background:radial-gradient(circle,#2a2144,#0a0816); }
+    .nav-links { display:flex; gap:20px; font-size:0.88rem; font-weight:500; }
+    .nav-links a { color:var(--muted); } .nav-links a:hover { color:var(--gold-bright); }
+    .nav-cta { background:linear-gradient(135deg,#d8a740,#f4d27d); color:#140f08; font-weight:800; padding:9px 18px; border-radius:999px; font-size:0.84rem; white-space:nowrap; }
+
+    .hero {
+      background:linear-gradient(180deg,rgba(8,7,18,0.68),rgba(8,7,18,0.96)), url('assets/hero_moon.jpg') center/cover no-repeat;
+      padding:70px 0 60px; border-bottom:1px solid var(--gold-dim); text-align:center;
+    }
+    .kicker { display:inline-block; padding:6px 16px; border-radius:999px; border:1px solid var(--gold-dim); background:rgba(17,15,33,0.84); color:var(--gold-bright); font-size:0.77rem; font-weight:700; letter-spacing:0.11em; text-transform:uppercase; margin-bottom:16px; }
+    .hero h1 { font-size:clamp(1.9rem,4.3vw,3.2rem); color:var(--gold-bright); line-height:1.15; margin-bottom:14px; }
+    .hero p { max-width:680px; margin:0 auto 26px; color:#ddd6e8; font-size:1.05rem; }
+    .tool-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .pill-btn { background:rgba(24,21,45,0.9); border:1px solid var(--gold-dim); color:var(--ivory); padding:10px 18px; border-radius:999px; font-weight:600; font-size:0.89rem; cursor:pointer; }
+    .pill-btn.active, .pill-btn:hover { background:linear-gradient(135deg,#d8a740,#f4d27d); color:#140f08; border-color:var(--gold-bright); }
+
+    /* ADSENSE SLOT: quita display:none cuando pegues tu código <ins> de AdSense */
+    .ad-slot { display:none; margin:24px auto; max-width:728px; min-height:90px; }
+
+    .section { padding:42px 0; }
+    .calc-panel { display:none; } .calc-panel.active { display:block; }
+    .card { background:linear-gradient(165deg,rgba(24,21,45,0.96),rgba(14,12,27,0.98)); border:1px solid var(--gold-dim); border-radius:18px; padding:30px; box-shadow:0 18px 46px rgba(0,0,0,0.45); }
+    .card h2 { color:var(--gold-bright); font-size:1.55rem; margin-bottom:8px; }
+    .card-sub { color:var(--muted); font-size:0.95rem; margin-bottom:22px; }
+    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; align-items:end; }
+    label { display:block; font-size:0.8rem; font-weight:600; color:var(--gold); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em; }
+    input, select { width:100%; padding:13px 14px; border-radius:10px; border:1px solid var(--gold-dim); background:#0b0a18; color:var(--ivory); font-size:1rem; }
+    .btn-primary { width:100%; padding:14px 22px; border:none; border-radius:10px; background:linear-gradient(135deg,#d8a740,#f4d27d); color:#140f08; font-weight:800; font-size:0.96rem; cursor:pointer; }
+    .result-box { margin-top:24px; padding:24px; border-radius:14px; background:rgba(9,8,20,0.88); border:1px solid rgba(232,194,106,0.42); }
+    .result-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:14px 0; }
+    .stat-tile { background:rgba(24,21,45,0.85); border:1px solid var(--gold-dim); border-radius:12px; padding:16px; text-align:center; }
+    .stat-num { font-family:'Cinzel',serif; font-size:1.95rem; font-weight:800; color:var(--gold-bright); }
+    .stat-lbl { font-size:0.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+    .meter-row { margin:12px 0; }
+    .meter-head { display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:5px; }
+    .meter-track { height:10px; background:#1c1934; border-radius:999px; overflow:hidden; }
+    .meter-fill { height:100%; background:linear-gradient(90deg,#c9922c,#ffe399); border-radius:999px; }
+
+    .upsell-strip { margin-top:20px; padding:18px 20px; border-radius:12px; background:linear-gradient(135deg,rgba(216,167,64,0.16),rgba(24,21,45,0.92)); border:1px solid var(--gold); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .upsell-strip strong { color:var(--gold-bright); display:block; }
+    .upsell-strip span { color:#ddd6e8; font-size:0.88rem; }
+    .btn-gold-sm { background:linear-gradient(135deg,#d8a740,#f4d27d); color:#140f08; padding:10px 18px; border-radius:999px; font-weight:800; font-size:0.86rem; white-space:nowrap; }
+
+    .moon-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin-top:18px; }
+    .moon-card { background:rgba(12,11,24,0.9); border:1px solid var(--gold-dim); border-radius:14px; padding:18px; }
+    .moon-card h4 { font-family:'Cinzel',serif; color:var(--gold-bright); margin-bottom:8px; }
+    .moon-tag { font-size:0.82rem; font-weight:700; color:var(--gold); margin-top:8px; }
+    .moon-desc { font-size:0.86rem; color:var(--muted); }
+
+    .store-section { padding:56px 0; border-top:1px solid var(--gold-dim); background:radial-gradient(circle at top,rgba(216,167,64,0.09),transparent 60%); }
+    .store-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:26px; margin-top:26px; }
+    .prod-card { background:var(--surface); border:1px solid var(--gold); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
+    .prod-card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-bottom:1px solid var(--gold-dim); }
+    .prod-body { padding:24px; flex:1; display:flex; flex-direction:column; }
+    .prod-body h3 { color:var(--gold-bright); font-size:1.25rem; margin-bottom:10px; }
+    .prod-body ul { list-style:none; margin:10px 0 20px; color:#ddd6e8; font-size:0.9rem; }
+    .prod-body li { margin-bottom:6px; }
+    .prod-footer { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .price-tag { font-family:'Cinzel',serif; font-size:1.55rem; font-weight:800; color:var(--gold-bright); }
+    footer { border-top:1px solid var(--gold-dim); padding:32px 0; text-align:center; color:var(--muted); font-size:0.85rem; }
+    .footer-links { display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin-bottom:10px; }
+    @media (max-width:720px){ .nav-links{display:none;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand"><span class="mark">BL</span> BÓVEDA LUNAR 2027</a>
+      <nav class="nav-links">
+        <a href="#tools" onclick="switchTool('lifepath')">Número de Vida</a>
+        <a href="#tools" onclick="switchTool('moonphase')">Fase Lunar</a>
+        <a href="#tools" onclick="switchTool('compat')">Compatibilidad</a>
+        <a href="#tools" onclick="switchTool('calendar')">Lunas 2027</a>
+        <a href="#tienda">Kits 2027 ($5)</a>
+      </nav>
+      <a href="#tienda" class="nav-cta">Kits 2027 ($5)</a>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <span class="kicker">Esoterismo Horóscopos y Más · Herramientas Gratis 2027</span>
+      <h1>Descubre Tu Mapa Energético 2027</h1>
+      <p>Calcula gratis tu Número de Vida y Año Personal 2027, la Fase Lunar exacta en que naciste, tu compatibilidad zodiacal y las 24 Lunas de 2027.</p>
+      <div class="tool-pills">
+        <button class="pill-btn active" data-tool="lifepath" onclick="switchTool('lifepath')">Número de Vida 2027</button>
+        <button class="pill-btn" data-tool="moonphase" onclick="switchTool('moonphase')">Fase Lunar de Nacimiento</button>
+        <button class="pill-btn" data-tool="compat" onclick="switchTool('compat')">Compatibilidad Zodiacal</button>
+        <button class="pill-btn" data-tool="calendar" onclick="switchTool('calendar')">Calendario Lunar 2027</button>
+        <button class="pill-btn" data-tool="lucky" onclick="switchTool('lucky')">Números de la Suerte</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad-slot"></div></div>
+
+  <main id="tools" class="container section">
+    <section id="panel-lifepath" class="calc-panel active card">
+      <h2>Calculadora de Número de Vida y Año Personal 2027</h2>
+      <p class="card-sub">Ingresa tu fecha de nacimiento para conocer tu Número de Vida pitagórico (incluyendo Números Maestros 11, 22, 33) y tu energía clave para 2027.</p>
+      <div class="form-grid">
+        <div><label for="lp-date">Fecha de Nacimiento</label><input type="date" id="lp-date" value="1994-05-14" /></div>
+        <div><button class="btn-primary" onclick="calcLifePath()">Calcular Mi Pronóstico 2027</button></div>
+      </div>
+      <div id="lp-result" class="result-box"></div>
+    </section>
+
+    <section id="panel-moonphase" class="calc-panel card">
+      <h2>Calculadora de Fase Lunar de Nacimiento</h2>
+      <p class="card-sub">Descubre qué fase de la Luna brillaba el día exacto en que naciste y qué revela sobre tu intuición y personalidad.</p>
+      <div class="form-grid">
+        <div><label for="mp-date">Tu Fecha de Nacimiento</label><input type="date" id="mp-date" value="1996-08-22" /></div>
+        <div><button class="btn-primary" onclick="calcMoonPhase()">Descubrir Mi Luna</button></div>
+      </div>
+      <div id="mp-result" class="result-box"></div>
+    </section>
+
+    <section id="panel-compat" class="calc-panel card">
+      <h2>Compatibilidad Zodiacal 2027 (Amor, Confianza y Dinero)</h2>
+      <p class="card-sub">Compara cualquier pareja entre los 12 signos zodiacales al instante.</p>
+      <div class="form-grid">
+        <div><label for="c-sign1">Primer Signo</label><select id="c-sign1"></select></div>
+        <div><label for="c-sign2">Segundo Signo</label><select id="c-sign2"></select></div>
+        <div><button class="btn-primary" onclick="calcCompat()">Ver Compatibilidad</button></div>
+      </div>
+      <div id="c-result" class="result-box"></div>
+    </section>
+
+    <section id="panel-calendar" class="calc-panel card">
+      <h2>Calendario Lunar 2027 Completo (Lunas Nuevas y Llenas)</h2>
+      <p class="card-sub">Todas las fechas clave de 2027 para sembrar metas financieras en Luna Nueva y liberar bloqueos en Luna Llena.</p>
+      <div id="moon-grid" class="moon-grid"></div>
+    </section>
+
+    <section id="panel-lucky" class="calc-panel card">
+      <h2>Números de la Suerte, Color de Poder y Decreto de Hoy</h2>
+      <p class="card-sub">Se actualiza automáticamente cada día para tu signo zodiacal.</p>
+      <div class="form-grid">
+        <div><label for="lk-sign">Elige Tu Signo</label><select id="lk-sign"></select></div>
+        <div><button class="btn-primary" onclick="calcLucky()">Ver Mi Energía de Hoy</button></div>
+      </div>
+      <div id="lk-result" class="result-box"></div>
+    </section>
+  </main>
+
+  <section id="tienda" class="store-section">
+    <div class="container">
+      <div style="text-align:center; max-width:720px; margin:0 auto;">
+        <span class="kicker">Edición Coleccionista Ilustrada · Descarga Inmediata</span>
+        <h2 style="font-size:2rem; color:var(--gold-bright); margin-bottom:10px;">Lleva 2027 Contigo en Nuestros Kits de Lujo</h2>
+        <p style="color:var(--muted);">Guías ilustradas con arte barroco celestial en alta definición + fondos de pantalla HD para tu celular por solo $5 USD.</p>
+      </div>
+      <div class="store-grid">
+        <article class="prod-card">
+          <img src="assets/kitA_cover_es.jpg" alt="Kit Maestro de Abundancia y Calendario Lunar 2027" loading="lazy" />
+          <div class="prod-body">
+            <h3>Kit Maestro de Abundancia y Calendario Lunar 2027</h3>
+            <ul>
+              <li>• Guía Ilustrada de 16 páginas (Calendario Lunar 2027 completo)</li>
+              <li>• 12 Rituales Exprés mes a mes con ingredientes de casa</li>
+              <li>• Guía de Poder 2027 para los 12 Signos Zodiacales</li>
+              <li>• Cheque de la Abundancia y Mapa de Sueños imprimibles</li>
+              <li>• <strong>REGALO:</strong> 12 Fondos de Pantalla HD (1 por signo)</li>
+            </ul>
+            <div class="prod-footer">
+              <span class="price-tag">$5 USD</span>
+              <a class="btn-gold-sm" href="https://malowdigitaltools.gumroad.com/l/kit-abundancia-2027" target="_blank" rel="noopener">Descargar Ahora →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="prod-card">
+          <img src="assets/kitB_cover_es.jpg" alt="Kit de Protección Energética y Limpieza del Hogar" loading="lazy" />
+          <div class="prod-body">
+            <h3>Kit de Protección Energética, Limpieza del Hogar y 21 Decretos</h3>
+            <ul>
+              <li>• Guía Ilustrada de Lujo de 12 páginas (Edición Permanente)</li>
+              <li>• Protocolo Maestro de Limpieza del Hogar en 7 Pasos</li>
+              <li>• Mapa Visual de Cristales y Hierbas de Escudo por habitación</li>
+              <li>• 21 Decretos Diarios (Mañana, Hogar/Dinero y Descanso)</li>
+              <li>• <strong>REGALO:</strong> 4 Láminas Imprimibles + 4 Fondos HD</li>
+            </ul>
+            <div class="prod-footer">
+              <span class="price-tag">$5 USD</span>
+              <a class="btn-gold-sm" href="https://malowdigitaltools.gumroad.com/l/kit-proteccion-hogar" target="_blank" rel="noopener">Descargar Ahora →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="acerca.html">Acerca de</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+        <a href="terminos.html">Términos de Uso</a>
+        <a href="https://moonphasevault.com">English Version</a>
+      </div>
+      <p>© 2027 Bóveda Lunar · Esoterismo Horóscopos y Más · Contenido de reflexión y entretenimiento. Cálculos 100% privados en tu navegador.</p>
+    </div>
+  </footer>
+
+  <script>
+    const SIGNS = [
+      { name:"Aries", el:"Fuego", dates:"21 mar – 19 abr", color:"Oro solar y carmesí", decree:"Yo soy fuego creador; abro caminos de éxito y prosperidad sin temor." },
+      { name:"Tauro", el:"Tierra", dates:"20 abr – 20 may", color:"Verde esmeralda y dorado", decree:"La abundancia fluye hacia mí con calma, firmeza y plenitud constante." },
+      { name:"Géminis", el:"Aire", dates:"21 may – 20 jun", color:"Zafiro y plata brillante", decree:"Mi mente brillante atrae alianzas prósperas y oportunidades infinitas." },
+      { name:"Cáncer", el:"Agua", dates:"21 jun – 22 jul", color:"Blanco perla y turquesa", decree:"Mi hogar está bendecido, protegido y rodeado de amor y abundancia." },
+      { name:"Leo", el:"Fuego", dates:"23 jul – 22 ago", color:"Oro líquido y ámbar", decree:"Irradio luz, confianza y magnetismo; recibo todo lo grande que merezco." },
+      { name:"Virgo", el:"Tierra", dates:"23 ago – 22 sep", color:"Verde oliva y champán", decree:"Cada paso ordenado que doy construye riqueza, salud y armonía real." },
+      { name:"Libra", el:"Aire", dates:"23 sep – 22 oct", color:"Lavanda real y oro rosa", decree:"Vivo en equilibrio perfecto; atraigo personas leales y acuerdos bendecidos." },
+      { name:"Escorpio", el:"Agua", dates:"23 oct – 21 nov", color:"Rubí profundo y obsidiana", decree:"Transmuto cada reto en fortaleza; mi poder personal atrae riqueza limpia." },
+      { name:"Sagitario", el:"Fuego", dates:"22 nov – 21 dic", color:"Púrpura imperial y oro", decree:"El universo expande mis horizontes y me guía hacia la fortuna con alegría." },
+      { name:"Capricornio", el:"Tierra", dates:"22 dic – 19 ene", color:"Esmeralda oscura y oro", decree:"Construyo un legado sólido; el éxito responde a mi constancia cada día." },
+      { name:"Acuario", el:"Aire", dates:"20 ene – 18 feb", color:"Azul zafiro y dorado", decree:"Mi visión única abre fuentes nuevas de prosperidad libre y abundante." },
+      { name:"Piscis", el:"Agua", dates:"19 feb – 20 mar", color:"Turquesa cósmico y oro", decree:"Fluyo en armonía con el universo; los milagros cotidianos me encuentran." }
+    ];
+    const LPS = {
+      1:["El Líder Pionero","Independencia, empuje y valentía para abrir proyectos propios con éxito."],
+      2:["El Diplomático Intuitivo","Empatía, alianzas estratégicas y magnetismo tranquilo que multiplica ingresos."],
+      3:["El Comunicador Creativo","Carisma, expresión y visibilidad: tus ideas y voz abren puertas grandes."],
+      4:["El Constructor Maestro","Disciplina, orden y resultados duraderos: tu constancia construye patrimonio."],
+      5:["El Catalizador Libre","Versatilidad, viajes y cambios positivos: brillas con múltiples fuentes de ingreso."],
+      6:["El Protector Armonioso","Hogar, lealtad y belleza: proteger tu paz familiar dispara tu abundancia."],
+      7:["El Estratega Místico","Sabiduría profunda, análisis fino e intuición exacta en decisiones clave."],
+      8:["El Arquitecto de Abundancia","Fuerza ejecutiva, dominio material y recompensas económicas visibles."],
+      9:["El Visionario Generoso","Cierre de ciclos grandes, impacto humano y renacimiento hacia metas mayores."],
+      11:["Maestro Iluminador (11)","Intuición extraordinaria y magnetismo espiritual; confía en tus corazonadas en 2027."],
+      22:["Maestro Constructor (22)","Capacidad poco común para materializar sueños ambiciosos en riqueza concreta."],
+      33:["Maestro Sanador (33)","Liderazgo luminoso y creatividad que inspira y atrae comunidades fieles."]
+    };
+    const PY27 = {
+      1:"Año de Nuevos Comienzos — Lanza proyectos propios y lidera cambios antes de mayo.",
+      2:"Año de Alianzas Clave — Paciencia, acuerdos justos y armonía en pareja.",
+      3:"Año de Visibilidad y Alegría — Crecimiento social, creatividad y monetización brillante.",
+      4:"Año de Cimientos Sólidos — Organiza finanzas, elimina deudas y asegura estabilidad.",
+      5:"Año de Expansión y Movimiento — Cambios favorables, viajes y golpes de suerte.",
+      6:"Año de Hogar y Amor — Bendiciones familiares, paz en casa y bienestar.",
+      7:"Año de Sabiduría — Perfecciona habilidades de alto valor y escucha tu intuición.",
+      8:"Año de Cosecha Económica — Autoridad laboral, negociaciones fuertes y dinero real.",
+      9:"Año de Cierre Maestro — Suelta lo viejo para preparar un 2028 extraordinario."
+    };
+    const MOONS = [
+      ["Enero 2027","Luna Nueva · 7 ene (Capricornio)","Siembra metas financieras y estructura tu año.","Luna Llena · 22 ene (Leo)","Celebra logros y suelta el miedo a brillar."],
+      ["Febrero 2027","Luna Nueva · 6 feb (Acuario)","Abre puertas a ideas nuevas e ingresos digitales.","Luna Llena · 20 feb (Virgo)","Ordena cuentas y limpia espacios."],
+      ["Marzo 2027","Luna Nueva · 8 mar (Piscis)","Intenciona intuición, paz interior y milagros.","Luna Llena · 22 mar (Libra)","Equilibra relaciones y acuerdos."],
+      ["Abril 2027","Luna Nueva · 6 abr (Aries)","Inicia proyectos audaces y pide aumentos.","Luna Llena · 20 abr (Escorpio)","Corta envidias y transforma bloqueos."],
+      ["Mayo 2027","Luna Nueva · 6 may (Tauro)","El portal más fuerte de 2027 para dinero.","Luna Llena · 20 may (Sagitario)","Expande horizontes, viajes y estudios."],
+      ["Junio 2027","Luna Nueva · 4 jun (Géminis)","Activa ventas, comunicación y alianzas.","Luna Llena · 19 jun (Capricornio)","Cosecha frutos laborales."],
+      ["Julio 2027","Luna Nueva · 3 jul (Cáncer)","Protege el hogar y la armonía familiar.","Luna Llena · 18 jul (Capricornio)","Libera cargas viejas y renueva metas."],
+      ["Agosto 2027","Luna Nueva · 2 ago (Leo)","Magnetismo personal, liderazgo y abundancia.","Luna Llena · 17 ago (Acuario)","Suelta ataduras y atrae aliados prósperos."],
+      ["Septiembre 2027","Luna Nueva · 31 ago / 30 sep","Perfecciona sistemas de ahorro y trabajo.","Luna Llena · 15 sep (Piscis)","Limpieza espiritual profunda y perdón."],
+      ["Octubre 2027","Luna Nueva · 29 oct (Escorpio)","Renacimiento financiero y cierre de deudas.","Luna Llena · 15 oct (Aries)","Recupera tu fuerza y toma decisiones firmes."],
+      ["Noviembre 2027","Luna Nueva · 28 nov (Sagitario)","Proyecta expansión grande para cierre de año.","Luna Llena · 14 nov (Tauro)","Multiplica gratitud y riqueza material."],
+      ["Diciembre 2027","Luna Nueva · 27 dic (Capricornio)","Prepara tu mapa maestro hacia 2028.","Luna Llena · 13 dic (Géminis)","Agradece aprendizajes y cierra ciclos en luz."]
+    ];
+    function red(n, keep=true){ while(n>9){ if(keep&&(n===11||n===22||n===33)) return n; n=String(n).split('').reduce((a,b)=>a+Number(b),0);} return n; }
+    function switchTool(name){ document.querySelectorAll('.calc-panel').forEach(p=>p.classList.remove('active')); document.querySelectorAll('.pill-btn').forEach(b=>b.classList.toggle('active',b.dataset.tool===name)); document.getElementById('panel-'+name).classList.add('active'); }
+    function calcLifePath(){
+      const v=document.getElementById('lp-date').value; if(!v) return;
+      const [y,m,d]=v.split('-').map(Number);
+      const lp=red(red(m)+red(d)+red(y),true), py=red(red(m,false)+red(d,false)+2,false);
+      const [t,ds]=LPS[lp]||LPS[red(lp,false)];
+      document.getElementById('lp-result').innerHTML=`
+        <div class="result-grid"><div class="stat-tile"><div class="stat-num">${lp}</div><div class="stat-lbl">Número de Vida</div></div>
+        <div class="stat-tile"><div class="stat-num">${py}</div><div class="stat-lbl">Año Personal 2027</div></div>
+        <div class="stat-tile"><div class="stat-num">2027</div><div class="stat-lbl">Año Universal 11/2</div></div></div>
+        <h3 style="color:var(--gold-bright);margin-bottom:6px;">${t}</h3><p style="margin-bottom:10px;">${ds}</p>
+        <p><strong style="color:var(--gold);">Tu Pronóstico 2027:</strong> ${PY27[py]}</p>
+        <div class="upsell-strip"><div><strong>¿Quieres los 12 rituales, el Calendario Lunar y los 12 Fondos HD?</strong><span>Descarga el Kit Maestro de Abundancia 2027 por solo $5 USD.</span></div><a class="btn-gold-sm" href="https://malowdigitaltools.gumroad.com/l/kit-abundancia-2027" target="_blank" rel="noopener">Ver Kit 2027 ($5) →</a></div>`;
+    }
+    function calcMoonPhase(){
+      const v=document.getElementById('mp-date').value; if(!v) return;
+      const age=((((new Date(v+'T12:00:00Z').getTime()-Date.UTC(2000,0,6,18,14,0))/86400000)%29.53058867)+29.53058867)%29.53058867;
+      const il=Math.round((1-Math.cos(2*Math.PI*age/29.53058867))*50);
+      const ph=[[1.85,"Luna Nueva","🌑","Pionero Visionario — Tienes magnetismo para nuevos comienzos, coraje e instinto emprendedor."],[7.38,"Luna Creciente","🌒","Constructor Persistente — Transformas pequeños inicios en logros sólidos y duraderos."],[9.23,"Cuarto Creciente","🌓","Impulsor Decidido — Resuelves retos con claridad, acción rápida y firmeza."],[14.77,"Gibosa Creciente","🌔","Perfeccionista Intuitivo — Afinas cada detalle hasta elevarlo a su mejor versión."],[16.61,"Luna Llena","🌕","Imán Radiante — Gran intuición, carisma emocional y presencia imposible de ignorar."],[22.15,"Gibosa Menguante","🌖","Guía Sabio — Compartes experiencia real y atraes lealtad natural."],[23.99,"Cuarto Menguante","🌗","Estratega Independiente — Cortas el ruido y te enfocas solo en lo que sí da frutos."],[29.54,"Luna Balsámica","🌘","Alma Vieja Mística — Sueños reveladores, paz interior e intuición certera."]];
+      const p=ph.find(x=>age<=x[0])||ph[0];
+      document.getElementById('mp-result').innerHTML=`
+        <div class="result-grid"><div class="stat-tile"><div class="stat-num">${p[2]}</div><div class="stat-lbl">${p[1]}</div></div>
+        <div class="stat-tile"><div class="stat-num">${il}%</div><div class="stat-lbl">Iluminación Lunar</div></div>
+        <div class="stat-tile"><div class="stat-num">Día ${age.toFixed(1)}</div><div class="stat-lbl">del Ciclo Lunar</div></div></div>
+        <h3 style="color:var(--gold-bright);margin-bottom:6px;">Naciste bajo la ${p[1]}</h3><p>${p[3]}</p>
+        <div class="upsell-strip"><div><strong>Alinea todo tu 2027 con las fases lunares</strong><span>Incluye calendario completo, 12 rituales y Cheque de la Abundancia ($5 USD).</span></div><a class="btn-gold-sm" href="https://malowdigitaltools.gumroad.com/l/kit-abundancia-2027" target="_blank" rel="noopener">Descargar Kit ($5) →</a></div>`;
+    }
+    function calcCompat(){
+      const i1=+document.getElementById('c-sign1').value, i2=+document.getElementById('c-sign2').value;
+      const s1=SIGNS[i1], s2=SIGNS[i2];
+      const same=s1.el===s2.el, harm={Fuego:"Aire",Aire:"Fuego",Tierra:"Agua",Agua:"Tierra"}[s1.el]===s2.el;
+      const seed=(i1*7+i2*13+(i1===i2?5:0))%17, base=same?84:harm?80:64;
+      const love=Math.min(98,base+(seed%14)), trust=Math.min(97,base-3+((seed*3)%15)), money=Math.min(98,base+1+((seed*5)%13)), ov=Math.round((love+trust+money)/3);
+      document.getElementById('c-result').innerHTML=`
+        <div class="result-grid"><div class="stat-tile"><div class="stat-num">${ov}%</div><div class="stat-lbl">Compatibilidad Total</div></div>
+        <div class="stat-tile"><div class="stat-num">${s1.el} + ${s2.el}</div><div class="stat-lbl">Elementos</div></div></div>
+        <div class="meter-row"><div class="meter-head"><span>Amor y Química</span><strong>${love}%</strong></div><div class="meter-track"><div class="meter-fill" style="width:${love}%"></div></div></div>
+        <div class="meter-row"><div class="meter-head"><span>Confianza y Lealtad</span><strong>${trust}%</strong></div><div class="meter-track"><div class="meter-fill" style="width:${trust}%"></div></div></div>
+        <div class="meter-row"><div class="meter-head"><span>Dinero y Metas en Común</span><strong>${money}%</strong></div><div class="meter-track"><div class="meter-fill" style="width:${money}%"></div></div></div>
+        <div class="upsell-strip"><div><strong>Protege la armonía y paz de tu hogar</strong><span>Protocolo de Limpieza en 7 Pasos + 21 Decretos + 4 Escudos HD ($5 USD).</span></div><a class="btn-gold-sm" href="https://malowdigitaltools.gumroad.com/l/kit-proteccion-hogar" target="_blank" rel="noopener">Ver Kit Protección →</a></div>`;
+    }
+    function calcLucky(){
+      const idx=+document.getElementById('lk-sign').value, s=SIGNS[idx], now=new Date();
+      let cur=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate()+idx*31, nums=[];
+      while(nums.length<4){ cur=(cur*1664525+1013904223)%4294967296; const n=(cur%89)+1; if(!nums.includes(n)) nums.push(n); }
+      nums.sort((a,b)=>a-b);
+      document.getElementById('lk-result').innerHTML=`
+        <div class="result-grid"><div class="stat-tile"><div class="stat-num">${nums.join(' · ')}</div><div class="stat-lbl">Números de la Suerte Hoy</div></div>
+        <div class="stat-tile"><div class="stat-num" style="font-size:1.3rem;">${s.color}</div><div class="stat-lbl">Color de Poder</div></div></div>
+        <p class="italic-quote" style="color:var(--gold-bright);text-align:center;margin:10px 0;">“${s.decree}”</p>
+        <div class="upsell-strip"><div><strong>Lleva tu Fondo HD de ${s.name} 2027 en tu celular</strong><span>Los 12 fondos de lujo incluidos en nuestro Kit 2027 ($5 USD).</span></div><a class="btn-gold-sm" href="https://malowdigitaltools.gumroad.com/l/kit-abundancia-2027" target="_blank" rel="noopener">Descargar Pack →</a></div>`;
+    }
+    const opts=SIGNS.map((s,i)=>`<option value="${i}">${s.name} (${s.dates})</option>`).join('');
+    document.getElementById('c-sign1').innerHTML=opts; document.getElementById('c-sign2').innerHTML=opts; document.getElementById('c-sign2').value="4"; document.getElementById('lk-sign').innerHTML=opts;
+    document.getElementById('moon-grid').innerHTML=MOONS.map(m=>`<div class="moon-card"><h4>${m[0]}</h4><div class="moon-tag">● ${m[1]}</div><div class="moon-desc">${m[2]}</div><div class="moon-tag" style="color:#c9dcff;">○ ${m[3]}</div><div class="moon-desc">${m[4]}</div></div>`).join('');
+    calcLifePath(); calcMoonPhase(); calcCompat(); calcLucky();
+  </script>
+</body>
+</html>
